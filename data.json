@@ -1,5 +1,5 @@
 {
- "capNhat": "15g55 ngày 28/12/2026",
+ "capNhat": "15g57 ngày 28/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -161,6 +161,44 @@
    },
    "apk": {
     "s": "none",
+    "n": ""
+   }
+  },
+  "cntt": {
+   "tt": {
+    "s": "sent",
+    "n": ""
+   },
+   "ct": {
+    "s": "sent",
+    "n": ""
+   },
+   "bctk": {
+    "s": "sent",
+    "n": ""
+   },
+   "bckd": {
+    "s": "sent",
+    "n": ""
+   },
+   "nq": {
+    "s": "sent",
+    "n": ""
+   },
+   "da": {
+    "s": "sent",
+    "n": ""
+   },
+   "2c": {
+    "s": "sent",
+    "n": ""
+   },
+   "tn": {
+    "s": "none",
+    "n": "Thiếu Danh sách trích ngang Đoàn đại biểu dự Đại hội Đoàn trường"
+   },
+   "kp": {
+    "s": "sent",
     "n": ""
    }
   }
