@@ -1,0 +1,133 @@
+{
+ "capNhat": "",
+ "donVi": [
+  {
+   "id": "dlks",
+   "ten": "Du lịch - Khách sạn",
+   "tat": "DLKS",
+   "lan": "XII",
+   "ngay": "09/01/2027",
+   "mau": "#0e7490"
+  },
+  {
+   "id": "cntt",
+   "ten": "Công nghệ Thông tin",
+   "tat": "CNTT",
+   "lan": "XVI",
+   "ngay": "10/01/2027",
+   "mau": "#1d4ed8"
+  },
+  {
+   "id": "luat",
+   "ten": "Luật",
+   "tat": "Luật",
+   "lan": "V",
+   "ngay": "12/01/2027",
+   "mau": "#b91c1c"
+  },
+  {
+   "id": "qtkd",
+   "ten": "Quản trị Kinh doanh",
+   "tat": "QTKD",
+   "lan": "XIII",
+   "ngay": "15/01/2027",
+   "mau": "#c2410c"
+  },
+  {
+   "id": "dp",
+   "ten": "Ngôn ngữ và Văn hóa Phương Đông",
+   "tat": "ĐP",
+   "lan": "XIX",
+   "ngay": "17/01/2027",
+   "mau": "#be185d"
+  },
+  {
+   "id": "qhqt",
+   "ten": "Quan hệ quốc tế và Truyền thông",
+   "tat": "QHQT",
+   "lan": "X",
+   "ngay": "22/01/2027",
+   "mau": "#6d28d9"
+  },
+  {
+   "id": "nn",
+   "ten": "Ngoại ngữ",
+   "tat": "NN",
+   "lan": "XIX",
+   "ngay": "23/01/2027",
+   "mau": "#3f7a0c"
+  },
+  {
+   "id": "kttc",
+   "ten": "Kinh tế - Tài chính",
+   "tat": "KTTC",
+   "lan": "VI",
+   "ngay": "tháng 03/2027",
+   "mau": "#6b5300"
+  }
+ ],
+ "dauMuc": [
+  {
+   "id": "tt",
+   "ten": "Tờ trình về việc tổ chức Đại hội và công tác nhân sự Đại hội"
+  },
+  {
+   "id": "ct",
+   "ten": "Dự thảo Chương trình Đại hội"
+  },
+  {
+   "id": "bctk",
+   "ten": "Dự thảo Báo cáo tổng kết nhiệm kỳ 2025 - 2027 và phương hướng nhiệm kỳ 2027 - 2030"
+  },
+  {
+   "id": "bckd",
+   "ten": "Báo cáo kiểm điểm Ban Chấp hành nhiệm kỳ 2025 - 2027"
+  },
+  {
+   "id": "nq",
+   "ten": "Dự thảo Nghị quyết Đại hội"
+  },
+  {
+   "id": "da",
+   "ten": "Đề án nhân sự Ban Chấp hành, Ban Thường vụ nhiệm kỳ 2027 - 2030"
+  },
+  {
+   "id": "2c",
+   "ten": "Lý lịch mẫu 2C của nhân sự dự kiến Ủy viên Ban Thường vụ, Bí thư, Phó Bí thư"
+  },
+  {
+   "id": "tn",
+   "ten": "Danh sách trích ngang nhân sự dự kiến bầu Ban Chấp hành và Đoàn đại biểu dự Đại hội Đoàn trường"
+  },
+  {
+   "id": "nstc",
+   "ten": "Danh sách Nhân sự tổ chức và điều hành Đại hội đại biểu Đoàn TNCS Hồ Chí Minh"
+  },
+  {
+   "id": "logo",
+   "ten": "Logo Đại hội"
+  },
+  {
+   "id": "bd",
+   "ten": "Phông nền (backdrop) Đại hội"
+  },
+  {
+   "id": "clip",
+   "ten": "Clip tổng kết nhiệm kỳ 2025 - 2027"
+  },
+  {
+   "id": "apk",
+   "ten": "Các ấn phẩm tuyên truyền khác (nếu có)",
+   "neuCo": true
+  },
+  {
+   "id": "kp",
+   "ten": "Đề xuất kinh phí"
+  },
+  {
+   "id": "csvc",
+   "ten": "Công văn đề xuất cơ sở vật chất"
+  }
+ ],
+ "hoSo": {}
+}

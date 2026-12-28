@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Hồ sơ Đại hội Đoàn khoa</title>
+<meta name="description" content="Tình trạng hồ sơ thẩm định Đại hội Đoàn các khoa, nhiệm kỳ 2027 - 2030.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1624);--ink:light-dark(#131c2e,#edf1f8);--mut:light-dark(#566176,#a5b0c4);--line:light-dark(#dde2ea,#2b3750);--soft:light-dark(#f4f5f7,#18223a);--blue:#1d4f9c;
+--none:light-dark(#b9c0cc,#5a677f);--resend:light-dark(#d9600d,#ff9142);--sent:light-dark(#3c7be0,#6ba0ff);--ok:light-dark(#1f8a55,#43bd80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,calc((100vw - 1200px)/2))}h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2}
+header{background:var(--blue);color:#fff}h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1}header p{margin-top:8px;color:#dbe6fa}#msg{color:#fff;font-weight:600}
+.mut{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sent);outline-offset:2px}
+.sq{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none;background:var(--none)}.sq.resend{background:var(--resend)}.sq.sent{background:var(--sent)}.sq.ok{background:var(--ok)}.sq.na{background:none;border:1px dashed var(--mut)}
+#sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:20px;border-bottom:1px solid var(--line)}#sum b{display:block;font-size:34px;line-height:1.1}#sum span{display:flex;gap:8px;align-items:center;font-size:15px}
+#mx{margin-top:16px}#mx button{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr);gap:12px 16px;align-items:center;width:100%;text-align:left;border:0;border-radius:10px;margin-bottom:6px;padding:12px;background:color-mix(in srgb,var(--k) 10%,var(--bg))}#mx button:hover,#mx button[aria-current=true]{background:color-mix(in srgb,var(--k) 24%,var(--bg))}
+#mx strong{display:block;font-weight:600}.who{display:flex;gap:14px;align-items:center}.chip{flex:none;width:64px;padding:7px 0;border-radius:8px;background:var(--k);color:#fff;font-size:14px;font-weight:700;text-align:center}.sqs{display:flex;flex-wrap:wrap;gap:4px}#mx em{display:block;font-style:normal;font-size:14px;margin-top:4px}
+#work{background:var(--soft);min-height:60vh}#uh{background:var(--k);color:#fff;border-radius:12px;padding:18px 20px}
+.gr{background:var(--bg);border-radius:12px;padding:8px 20px;margin-top:16px}.it{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}.it:first-child{border:0}.st{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;align-self:start}.it p{overflow-wrap:anywhere}.note{white-space:pre-wrap;margin-top:6px!important;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--resend) 13%,var(--bg))}
+.gr>p{padding:14px 0}
+@media(max-width:700px){#sum{grid-template-columns:1fr 1fr}#mx button,.it{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band"><h1>Hồ sơ Đại hội Đoàn khoa</h1><p>Nhiệm kỳ 2027 - 2030. Tình trạng hồ sơ thẩm định của 8 Đoàn khoa, do Văn phòng Đoàn trường cập nhật.</p><p id="msg" role="status">Đang tải dữ liệu…</p></header>
+<section class="band" id="sum" hidden></section>
+<main id="main" hidden><section class="band"><h2>Toàn cảnh các đơn vị</h2><p class="mut" style="margin-top:6px">Mỗi ô vuông là một đầu mục hồ sơ. Bấm vào đơn vị để xem chi tiết.</p><div id="mx"></div></section>
+<section class="band" id="work"><div id="uh"><h2 id="un"></h2><p id="us"></p></div><div class="gr" id="items"></div></section></main>
+<script>{
+// Trang chỉ xem. Toàn bộ nội dung nằm trong data.json, mỗi lần cập nhật chỉ thay tệp đó.
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={none:'Chưa gửi',resend:'Cần gửi lại',sent:'Đã gửi, chờ duyệt',ok:'Đạt',na:'Không áp dụng'},ORDER=['resend','none','sent','ok','na'];
+let D,cur;
+const has=u=>!!D.hoSo[u.id],get=(u,i)=>{const d=D.hoSo[u.id]?.[i.id]||{};return{i,s:ST[d.s]?d.s:i.neuCo?'na':'none',n:d.n||''}};
+const rows=u=>D.dauMuc.map(i=>get(u,i)),count=(r,s)=>r.filter(x=>x.s===s).length;
+function draw(){const all=D.donVi.filter(has).flatMap(rows);
+ $('sum').hidden=!all.length;$('sum').innerHTML=ORDER.slice(0,4).map(s=>`<div><b>${count(all,s)}</b><span><span class="sq ${s}"></span>${ST[s]}</span></div>`).join('');
+ $('mx').innerHTML=D.donVi.map(u=>{const r=rows(u),a=count(r,'none'),b=count(r,'resend');return`<button data-u="${esc(u.id)}" style="--k:${esc(u.mau)}" aria-current="${u===cur}"><span class="who"><span class="chip">${esc(u.tat)}</span><span><strong>${esc(u.ten)}</strong><span class="mut">Đại hội ${esc(u.ngay)}</span></span></span><span>${has(u)?`<span class="sqs">${r.map(x=>`<span class="sq ${x.s}" title="${esc(x.i.ten)}: ${ST[x.s]}"></span>`).join('')}</span><em>${[b?b+' cần gửi lại':'',a?a+' chưa gửi':''].filter(Boolean).join(', ')||'Không còn thiếu'}</em>`:'<em>Đang rà soát, chưa có dữ liệu</em>'}</span></button>`}).join('');
+ $('uh').style.setProperty('--k',cur.mau);$('un').textContent='Đoàn khoa '+cur.ten;$('us').textContent=`Đại hội lần thứ ${cur.lan}, ${cur.ngay}`;
+ $('items').innerHTML=has(cur)?rows(cur).sort((x,y)=>ORDER.indexOf(x.s)-ORDER.indexOf(y.s)).map(x=>`<div class="it"><span class="st"><span class="sq ${x.s}"></span>${ST[x.s]}</span><div><p>${esc(x.i.ten)}</p>${x.n?`<p class="note">${esc(x.n)}</p>`:''}</div></div>`).join(''):'<p>Văn phòng Đoàn trường đang rà soát hồ sơ của đơn vị này. Tình trạng sẽ hiển thị sau khi cập nhật.</p>'}
+const pick=()=>D.donVi.find(u=>u.id===location.hash.slice(1));
+$('mx').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(pick()?.id===b.dataset.u)$('work').scrollIntoView();else location.hash=b.dataset.u};
+addEventListener('hashchange',()=>{if(D){cur=pick()||D.donVi[0];draw();if(pick())$('work').scrollIntoView()}});
+fetch('data.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;cur=pick()||D.donVi[0];$('main').hidden=false;$('msg').textContent=D.capNhat?'Cập nhật đến '+D.capNhat:'Dữ liệu đang được rà soát';draw();if(pick())$('work').scrollIntoView()}).catch(()=>$('msg').textContent='Chưa tải được dữ liệu. Vui lòng tải lại trang sau ít phút.');
+}</script></body></html>
