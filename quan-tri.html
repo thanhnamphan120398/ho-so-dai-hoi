@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Cập nhật hồ sơ Đại hội</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1624);--ink:light-dark(#131c2e,#edf1f8);--mut:light-dark(#566176,#a5b0c4);--line:light-dark(#d5dbe4,#35425e);--soft:light-dark(#f4f5f7,#18223a);--blue:#1d4f9c;--resend:light-dark(#c4560c,#ff9142);--sent:light-dark(#2f6bd0,#7fb0ff);--ok:light-dark(#1a7a4a,#4fc98a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:20px max(16px,calc((100vw - 1100px)/2))}h1,h2,p{margin:0}h1{font-size:28px;line-height:1.2}h2{font-size:22px}
+header{background:var(--blue);color:#fff}header button{background:#fff;color:#131c2e;border-color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px}button{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--blue);color:#fff;border-color:var(--blue)}:focus-visible{outline:3px solid var(--sent);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%}[type=checkbox]{width:20px;height:20px;min-height:0}label.c{display:flex;gap:10px;align-items:center;min-height:44px}
+.card{background:var(--bg);border-radius:12px;padding:20px;margin-top:16px}.mut{color:var(--mut);font-size:14px}#login{max-width:520px}#login>*{margin-top:12px}
+#tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}#tabs button{background:color-mix(in srgb,var(--k) 14%,var(--bg));border-color:var(--k);padding:8px 4px}#tabs [aria-pressed=true]{background:var(--k);color:#fff}
+#uh{background:var(--k);color:#fff;border-radius:12px;padding:16px 20px;margin-top:16px}#uh button{background:#fff;color:#131c2e;border-color:#fff}
+.it{display:grid;grid-template-columns:minmax(0,1.2fr) 215px minmax(0,1.3fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.it p{padding-top:9px}.it textarea{display:block;resize:vertical;field-sizing:content}.it select{font-weight:600}
+.resend{border-color:var(--resend);color:var(--resend)}.sent{border-color:var(--sent);color:var(--sent)}.ok{border-color:var(--ok);color:var(--ok)}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}#bar p{flex:1 1 260px;font-weight:500}
+@media(max-width:760px){.it{grid-template-columns:minmax(0,1fr);gap:8px}#tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header class="band row sp"><h1>Cập nhật hồ sơ Đại hội</h1><button id="out" hidden>Đăng xuất</button></header>
+<section class="band" id="vl"><form class="card" id="login"><h2>Đăng nhập</h2><p class="mut">Dán mã khóa GitHub của người quản trị. Mã chỉ gửi đến GitHub, không lưu vào kho.</p><input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." aria-label="Mã khóa GitHub"><label class="c"><input type="checkbox" id="keep">Ghi nhớ trên máy này (chỉ dùng máy cá nhân)</label><button class="main" id="lb">Đăng nhập</button><p id="le" role="alert"></p></form></section>
+<main id="va" hidden><section class="band"><div id="tabs"></div><div id="uh" class="row sp"><div><h2 id="un"></h2><p id="us"></p></div><div class="row"><button id="allok">Tất cả Đạt</button><button id="clear">Đưa về Đang rà soát</button></div></div><p class="mut" style="margin-top:12px">Ghi chú hiển thị công khai. Không ghi tên, số điện thoại hay thông tin lý lịch của nhân sự.</p><div class="card" id="items"></div></section>
+<div class="band row" id="bar"><p id="ms" role="status"></p><button id="undo" disabled>Bỏ thay đổi</button><button class="main" id="save" disabled>Lưu lên trang</button></div></main>
+<script>{
+const API='https://api.github.com/repos/thanhnamphan120398/ho-so-dai-hoi/contents/data.json';
+const ST={none:'Chưa gửi',resend:'Cần gửi lại',sent:'Đã gửi, chờ duyệt',ok:'Đạt',na:'Không áp dụng'};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='hsdh-token';
+let tk='',D,base,sha,cur,ch=new Set,busy=0;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const enc=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
+async function call(o={}){let r;try{r=await fetch(API+(o.method?'':'?ref=main'),{...o,cache:'no-store',headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'}})}catch{throw{m:'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.'}}
+ if(r.ok)return r.json();throw{s:r.status,m:r.status===401?'Mã khóa sai hoặc đã hết hạn.':r.status===403||r.status===404?'Mã khóa chưa có quyền ghi vào kho ho-so-dai-hoi. Kiểm tra quyền Contents: Read and write.':'GitHub báo lỗi '+r.status+'. Thử lại sau ít phút.'}}
+async function load(){const f=await call(),d=JSON.parse(dec(f.content));if(!d.donVi||!d.dauMuc||!d.hoSo)throw{m:'Tệp data.json không đúng cấu trúc.'};return{d,sha:f.sha}}
+const now=()=>{const d=new Date,p=x=>String(x).padStart(2,'0');return`${p(d.getHours())}g${p(d.getMinutes())} ngày ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`};
+const say=m=>$('ms').textContent=m;
+const st=i=>{const s=D.hoSo[cur.id]?.[i.id]?.s;return ST[s]?s:i.neuCo?'na':'none'};
+function mark(){ch.add(cur.id);bar()}
+function bar(){$('save').disabled=$('undo').disabled=busy||!ch.size;if(ch.size&&!busy)say('Chưa lưu: '+D.donVi.filter(u=>ch.has(u.id)).map(u=>u.tat).join(', '));$('us').textContent=D.hoSo[cur.id]?'Đang công khai tình trạng. Mục chưa tích hiển thị là Chưa gửi.':'Trang công khai đang ghi: Đang rà soát, chưa có dữ liệu.'}
+function draw(){$('tabs').innerHTML=D.donVi.map(u=>`<button data-u="${esc(u.id)}" style="--k:${esc(u.mau)}" aria-pressed="${u===cur}">${esc(u.tat)}</button>`).join('');$('uh').style.setProperty('--k',cur.mau);$('un').textContent='Đoàn khoa '+cur.ten;
+ $('items').innerHTML=D.dauMuc.map(i=>{const s=st(i);return`<div class="it" data-i="${esc(i.id)}"><p>${esc(i.ten)}</p><select class="${s}" aria-label="Trạng thái">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===s?' selected':''}>${v}</option>`).join('')}</select><textarea rows="1" maxlength="1000" placeholder="Nội dung còn thiếu, cần sửa" aria-label="Ghi chú">${esc(D.hoSo[cur.id]?.[i.id]?.n)}</textarea></div>`}).join('');bar()}
+const put=(i,p)=>{const h=D.hoSo[cur.id]??={},o=h[i.id]||{s:st(i),n:''};h[i.id]={...o,...p}};
+$('items').addEventListener('input',e=>{if(busy)return;const i=D.dauMuc.find(x=>x.id===e.target.closest('.it').dataset.i);if(e.target.matches('select')){put(i,{s:e.target.value});e.target.className=e.target.value}else put(i,{n:e.target.value});mark()});
+$('tabs').onclick=e=>{const b=e.target.closest('[data-u]');if(b){cur=D.donVi.find(u=>u.id===b.dataset.u);draw()}};
+$('allok').onclick=()=>{D.dauMuc.forEach(i=>{if(st(i)!=='na')put(i,{s:'ok'})});mark();draw()};
+$('clear').onclick=()=>{delete D.hoSo[cur.id];mark();draw()};
+$('undo').onclick=()=>{D=clone(base);cur=D.donVi.find(u=>u.id===cur.id);ch.clear();draw();say('Đã bỏ các thay đổi chưa lưu.')};
+const lock=b=>{busy=b;$('va').querySelectorAll('.it select,.it textarea,#uh button,#tabs button').forEach(e=>e.disabled=!!b);bar()};
+$('save').onclick=async()=>{lock(1);say('Đang lưu…');let m;try{for(let k=0;;k++){
+  // Lấy bản mới nhất rồi chỉ ghi đè các khoa vừa sửa, tránh mất cập nhật từ nơi khác
+  const l=await load();for(const u of ch){if(D.hoSo[u])l.d.hoSo[u]=D.hoSo[u];else delete l.d.hoSo[u]}l.d.capNhat=now();
+  try{await call({method:'PUT',body:JSON.stringify({message:'Cập nhật hồ sơ '+[...ch].join(', '),content:enc(JSON.stringify(l.d,null,1)+'\n'),sha:l.sha,branch:'main'})})}catch(e){if(e.s===409&&k<2)continue;throw e}
+  D=l.d;base=clone(D);cur=D.donVi.find(u=>u.id===cur.id)||D.donVi[0];ch.clear();m='Đã lưu lúc '+now()+'. Trang công khai đổi sau 1 đến 3 phút.';break}}catch(e){m='Chưa lưu được. '+(e.m||'Thử lại sau.')}
+ lock(0);if(!ch.size)draw();say(m)};
+async function enter(){$('lb').disabled=true;$('le').textContent='Đang kiểm tra…';try{const l=await load();D=l.d;base=clone(D);cur=D.donVi[0];$('le').textContent='';$('vl').hidden=true;$('va').hidden=$('out').hidden=false;draw();say('Dữ liệu trên trang: '+(D.capNhat||'chưa cập nhật lần nào'))}catch(e){tk='';try{localStorage.removeItem(KEY)}catch{}$('le').textContent=e.m||'Không đọc được dữ liệu.'}$('lb').disabled=false}
+$('login').onsubmit=async e=>{e.preventDefault();tk=$('tk').value.trim();if(!tk)return $('tk').focus();if(!/^[\w-]+$/.test(tk)){$('le').textContent='Mã khóa không đúng dạng.';return}await enter();if(tk){$('tk').value='';if($('keep').checked)try{localStorage.setItem(KEY,tk)}catch{}}};
+$('out').onclick=()=>{if(ch.size&&$('out').dataset.w!=='1'){$('out').dataset.w='1';say('Còn thay đổi chưa lưu. Bấm Đăng xuất lần nữa để bỏ.');return}try{localStorage.removeItem(KEY)}catch{}ch.clear();location.reload()};
+addEventListener('beforeunload',e=>{if(ch.size)e.preventDefault()});
+try{tk=localStorage.getItem(KEY)||''}catch{}if(tk)enter();
+}</script></body></html>
