@@ -53,9 +53,9 @@ $('save').onclick=async()=>{lock(1);say('Đang lưu…');let m;try{for(let k=0;;
   // Lấy bản mới nhất rồi chỉ ghi đè các khoa vừa sửa, tránh mất cập nhật từ nơi khác
   const l=await load();for(const u of ch){if(D.hoSo[u])l.d.hoSo[u]=D.hoSo[u];else delete l.d.hoSo[u]}l.d.capNhat=now();
   try{await call({method:'PUT',body:JSON.stringify({message:'Cập nhật hồ sơ '+[...ch].join(', '),content:enc(JSON.stringify(l.d,null,1)+'\n'),sha:l.sha,branch:'main'})})}catch(e){if(e.s===409&&k<2)continue;throw e}
-  D=l.d;base=clone(D);cur=D.donVi.find(u=>u.id===cur.id)||D.donVi[0];ch.clear();m='Đã lưu lúc '+now()+'. Trang công khai đổi sau 1 đến 3 phút.';break}}catch(e){m='Chưa lưu được. '+(e.m||'Thử lại sau.')}
+  D=l.d;base=clone(D);cur=D.donVi.find(u=>u.id===cur.id)||D.donVi[0];ch.clear();m='Đã lưu lúc '+now()+'. Trang công khai đổi sau khoảng 5 phút.';break}}catch(e){m='Chưa lưu được. '+(e.m||'Thử lại sau.')}
  lock(0);if(!ch.size)draw();say(m)};
-async function enter(){$('lb').disabled=true;$('le').textContent='Đang kiểm tra…';try{const l=await load();D=l.d;base=clone(D);cur=D.donVi[0];$('le').textContent='';$('vl').hidden=true;$('va').hidden=$('out').hidden=false;draw();say('Dữ liệu trên trang: '+(D.capNhat||'chưa cập nhật lần nào'))}catch(e){tk='';try{localStorage.removeItem(KEY)}catch{}$('le').textContent=e.m||'Không đọc được dữ liệu.'}$('lb').disabled=false}
+async function enter(){$('lb').disabled=true;$('le').textContent='Đang kiểm tra…';try{const l=await load();D=l.d;base=clone(D);cur=D.donVi[0];$('le').textContent='';$('vl').hidden=true;$('va').hidden=$('out').hidden=false;draw();say('Dữ liệu đã lưu: '+(D.capNhat||'chưa cập nhật lần nào'))}catch(e){tk='';try{localStorage.removeItem(KEY)}catch{}$('le').textContent=e.m||'Không đọc được dữ liệu.'}$('lb').disabled=false}
 $('login').onsubmit=async e=>{e.preventDefault();tk=$('tk').value.trim();if(!tk)return $('tk').focus();if(!/^[\w-]+$/.test(tk)){$('le').textContent='Mã khóa không đúng dạng.';return}await enter();if(tk){$('tk').value='';if($('keep').checked)try{localStorage.setItem(KEY,tk)}catch{}}};
 $('out').onclick=()=>{if(ch.size&&$('out').dataset.w!=='1'){$('out').dataset.w='1';say('Còn thay đổi chưa lưu. Bấm Đăng xuất lần nữa để bỏ.');return}try{localStorage.removeItem(KEY)}catch{}ch.clear();location.reload()};
 addEventListener('beforeunload',e=>{if(ch.size)e.preventDefault()});

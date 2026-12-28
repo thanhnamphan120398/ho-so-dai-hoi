@@ -40,5 +40,8 @@ function draw(){const all=D.donVi.filter(has).flatMap(rows);
 const pick=()=>D.donVi.find(u=>u.id===location.hash.slice(1));
 $('mx').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(pick()?.id===b.dataset.u)$('work').scrollIntoView();else location.hash=b.dataset.u};
 addEventListener('hashchange',()=>{if(D){cur=pick()||D.donVi[0];draw();if(pick())$('work').scrollIntoView()}});
-fetch('data.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;cur=pick()||D.donVi[0];$('main').hidden=false;$('msg').textContent=D.capNhat?'Cập nhật đến '+D.capNhat:'Dữ liệu đang được rà soát';draw();if(pick())$('work').scrollIntoView()}).catch(()=>$('msg').textContent='Chưa tải được dữ liệu. Vui lòng tải lại trang sau ít phút.');
+// Đọc thẳng từ kho để không phải chờ GitHub Pages dựng lại trang, nếu lỗi thì dùng bản đi kèm trang
+const RAW='https://raw.githubusercontent.com/thanhnamphan120398/ho-so-dai-hoi/main/data.json';
+const read=(u,ms)=>fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(ms)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!d.donVi||!d.dauMuc||!d.hoSo)throw 0;return d});
+read(RAW,8000).catch(()=>read('data.json?t='+Date.now(),15000)).then(d=>{D=d;cur=pick()||D.donVi[0];$('main').hidden=false;$('msg').textContent=D.capNhat?'Cập nhật đến '+D.capNhat:'Dữ liệu đang được rà soát';draw();if(pick())$('work').scrollIntoView()}).catch(()=>$('msg').textContent='Chưa tải được dữ liệu. Vui lòng tải lại trang sau ít phút.');
 }</script></body></html>
