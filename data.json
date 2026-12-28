@@ -1,5 +1,5 @@
 {
- "capNhat": "15g59 ngày 28/12/2026",
+ "capNhat": "16g00 ngày 28/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -249,6 +249,28 @@
    },
    "apk": {
     "s": "none",
+    "n": ""
+   }
+  },
+  "qtkd": {
+   "ct": {
+    "s": "resend",
+    "n": ""
+   },
+   "bctk": {
+    "s": "resend",
+    "n": ""
+   },
+   "bckd": {
+    "s": "resend",
+    "n": ""
+   },
+   "nq": {
+    "s": "resend",
+    "n": ""
+   },
+   "da": {
+    "s": "resend",
     "n": ""
    }
   }
