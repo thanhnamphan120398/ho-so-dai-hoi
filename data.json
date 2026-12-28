@@ -1,5 +1,5 @@
 {
- "capNhat": "15g44 ngày 28/12/2026",
+ "capNhat": "15g46 ngày 28/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -129,36 +129,5 @@
    "ten": "Công văn đề xuất cơ sở vật chất"
   }
  ],
- "hoSo": {
-  "dlks": {
-   "tt": {
-    "s": "sent",
-    "n": ""
-   },
-   "ct": {
-    "s": "resend",
-    "n": ""
-   },
-   "bctk": {
-    "s": "resend",
-    "n": ""
-   },
-   "bckd": {
-    "s": "resend",
-    "n": ""
-   },
-   "nq": {
-    "s": "resend",
-    "n": ""
-   },
-   "2c": {
-    "s": "resend",
-    "n": ""
-   },
-   "tn": {
-    "s": "resend",
-    "n": ""
-   }
-  }
- }
+ "hoSo": {}
 }
