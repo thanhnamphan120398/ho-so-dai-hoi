@@ -303,6 +303,28 @@
     "s": "none",
     "n": ""
    }
+  },
+  "qhqt": {
+   "apk": {
+    "s": "none",
+    "n": ""
+   },
+   "ct": {
+    "s": "resend",
+    "n": ""
+   },
+   "bctk": {
+    "s": "resend",
+    "n": ""
+   },
+   "bckd": {
+    "s": "resend",
+    "n": ""
+   },
+   "nq": {
+    "s": "resend",
+    "n": ""
+   }
   }
  }
 }
