@@ -286,11 +286,19 @@
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "da": {
-    "s": "none",
+    "s": "sent",
     "n": ""
    },
    "apk": {
     "s": "none",
+    "n": ""
+   },
+   "2c": {
+    "s": "sent",
+    "n": ""
+   },
+   "tn": {
+    "s": "sent",
     "n": ""
    }
   },
