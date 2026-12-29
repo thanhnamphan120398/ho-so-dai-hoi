@@ -1,5 +1,5 @@
 {
- "capNhat": "09g31 ngày 29/12/2026",
+ "capNhat": "10g18 ngày 29/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -270,15 +270,15 @@
   },
   "qtkd": {
    "ct": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "bctk": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "bckd": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "nq": {
