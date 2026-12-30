@@ -1,5 +1,5 @@
 {
- "capNhat": "10g19 ngày 29/12/2026",
+ "capNhat": "15g46 ngày 30/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -136,19 +136,19 @@
     "n": ""
    },
    "ct": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "bctk": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "bckd": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "nq": {
-    "s": "resend",
+    "s": "sent",
     "n": "Xem lại và chính sửa các nội dung tô vàng"
    },
    "logo": {
@@ -161,6 +161,18 @@
    },
    "apk": {
     "s": "none",
+    "n": ""
+   },
+   "da": {
+    "s": "sent",
+    "n": ""
+   },
+   "2c": {
+    "s": "sent",
+    "n": ""
+   },
+   "nstc": {
+    "s": "sent",
     "n": ""
    }
   },
