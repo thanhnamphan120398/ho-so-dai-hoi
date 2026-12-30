@@ -172,8 +172,8 @@
     "n": ""
    },
    "nstc": {
-    "s": "resend",
-    "n": "Danh sách trích ngang Đoàn đại biểu dự Đại hội Đoàn trường"
+    "s": "sent",
+    "n": ""
    },
    "kp": {
     "s": "sent",
@@ -182,6 +182,10 @@
    "csvc": {
     "s": "sent",
     "n": ""
+   },
+   "tn": {
+    "s": "resend",
+    "n": "Danh sách trích ngang Đoàn đại biểu dự Đại hội Đoàn trường"
    }
   },
   "cntt": {
