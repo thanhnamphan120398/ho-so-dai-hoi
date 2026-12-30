@@ -1,5 +1,5 @@
 {
- "capNhat": "15g47 ngày 30/12/2026",
+ "capNhat": "15g48 ngày 30/12/2026",
  "donVi": [
   {
    "id": "dlks",
@@ -244,7 +244,7 @@
   },
   "luat": {
    "csvc": {
-    "s": "resend",
+    "s": "sent",
     "n": ""
    },
    "kp": {
@@ -280,8 +280,8 @@
     "n": ""
    },
    "tn": {
-    "s": "resend",
-    "n": "Danh sách trích ngang Đoàn đại biểu dự Đại hội Đoàn trường"
+    "s": "sent",
+    "n": ""
    },
    "logo": {
     "s": "ok",
@@ -289,6 +289,10 @@
    },
    "apk": {
     "s": "none",
+    "n": ""
+   },
+   "nstc": {
+    "s": "resend",
     "n": ""
    }
   },
